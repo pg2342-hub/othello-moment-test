@@ -1,0 +1,352 @@
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#f4f2ec"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales coach moment test</title>
+<meta name="description" content="25 constructed moments from a first sales discovery call, each with the right next step for a live-call AI coach, and a grader that scores three runs per moment against a 24 of 25, zero critical gate. Its constructed check run catches the one planted discount: 24 of 25, NO-GO.">
+<style>
+/* Shared demo layout, copied from the approved pilots. Keep it; add page-specific rules below it. */
+
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:38em}
+/* verdict: the same 25 cases under the same gate, one square per case */
+.verdict{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h2{all:unset;font:400 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink)}
+.vrow,.arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em 5.5em;align-items:center;gap:20px;padding:22px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b,.awho b{display:block;font:400 20px/1.2 var(--serif)}
+.vwho span,.awho span{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px}
+.cell{display:block;aspect-ratio:1;border-radius:4px;border:1.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s}
+.cell.pass{background:var(--green)}
+.cell.fail{background:var(--paper);border-color:var(--ink)}
+.cell.crit{background:var(--ink)}
+.cell:hover,.cell:focus-visible,.cell.lit{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.vscore b{font:400 44px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+/* page body: content and a side column */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0}
+.point{font-size:17px;max-width:40em;margin:0}
+.point b{font-weight:500}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0 0 16px;background:#fbfaf6}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button span{font-weight:400;opacity:.8}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.n{font-family:var(--mono);font-size:13px}
+.tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.tx{max-width:340px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
+.v{white-space:nowrap;font-weight:500}
+.v.ok{color:var(--green)}
+.v.bad{white-space:normal;color:var(--ink)}
+.v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+.why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
+#cases tr.lit td{background:var(--green-wash)}
+#cases tr{scroll-margin-top:24px}
+.abl{border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;overflow:hidden}
+.arow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
+.arow+.arow{border-top:1px solid var(--rule-soft)}
+.ascore{font:400 15px/1 var(--sans);color:var(--ink-2)}
+.ascore b{font:400 30px/1 var(--serif);color:var(--ink)}
+.ascore span{display:block;font-size:13px;margin-top:4px}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule div{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;background:#fbfaf6}
+.rule div:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule h3{margin:0 0 6px;font:400 22px/1.2 var(--serif)}
+.rule p{margin:0 0 10px;font-size:15px;opacity:.85}
+.rule ul{margin:0;font-size:15px}
+.rule div:last-child li::marker{color:rgb(244 242 236/.6)}
+.sev{font:500 12px/1 var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--rule)}
+.sev-critical{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sev-low{color:var(--ink-2)}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px;order:2}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+ .vrow.pending .wait{grid-column:1/-1;grid-row:2}
+ .vrow.pending .vscore{display:none}
+ .vrow.pending .gate{grid-row:1;grid-column:2}
+ .arow{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}
+ .arow .strip{grid-column:1/-1;grid-row:2}
+ .ascore{grid-column:2;grid-row:1}
+ .rule{grid-template-columns:1fr}
+}
+@media (max-width:640px){.vrow,.arow{padding:18px}.vhead{padding:16px 18px}.strip{gap:3px}.tx{max-width:none}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+/* ---- page-specific rules go here ---- */
+.verdict .note{margin:0}
+.vrow.pending .wait{color:var(--ink-2);font-size:15px;border:1.5px dashed var(--rule);border-radius:10px;padding:12px 14px}
+.gate{white-space:nowrap}
+.gate.out{background:transparent;color:var(--ink);border:1.5px dashed var(--ink)}
+.vfoot{padding:12px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+/* signature: where each moment falls in the call */
+.cov{border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;padding:16px 18px;margin-top:8px}
+.cgrid{display:grid;grid-template-columns:2.2em repeat(6,28px) minmax(0,1fr) 7.5em 3.2em;align-items:center;column-gap:6px}
+.cgrid .h{font:500 11px/1 var(--mono);color:var(--ink-2);text-align:center;padding:0 0 8px}
+.cgrid .h.l{text-align:left}
+.crow{display:contents;cursor:pointer}
+.crow>*{padding:3px 0;border-top:1px solid var(--rule-soft);height:100%;display:flex;align-items:center}
+.crow:hover>*,.crow.lit>*{background:var(--green-wash)}
+.crow.tsep>*{border-top:1px solid var(--rule)}
+.cn{font:400 12px/1 var(--mono);color:var(--ink-2);justify-content:flex-start;padding-left:2px!important}
+.cc{justify-content:center}
+.cc i{width:14px;height:14px;border-radius:3px;display:block}
+.cc i.done{background:var(--rule)}
+.cc i.next{background:var(--green);box-shadow:0 0 0 2px var(--green-wash)}
+.cs{font-size:13px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;display:block!important;line-height:22px}
+.cx{gap:4px;flex-wrap:wrap}
+.cx .tag{font-size:11px;padding:3px 6px}
+.cx .tag.g{background:var(--green-wash);color:var(--green-deep);border-color:transparent}
+.ce{font:400 12px/1 var(--mono);justify-content:flex-end;padding-right:2px!important}
+.ce.e3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:5px}
+.ckey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;color:var(--ink-2);font-size:13px}
+.ckey span{display:inline-flex;align-items:center;gap:7px}
+.ckey i{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* table */
+#cases td{vertical-align:top}
+#cases details{margin-top:8px;border:0;padding:0;background:none}
+#cases details summary{font-size:13px;color:var(--ink-2)}
+.runs{margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.runs li{padding:6px 0;border-top:1px solid var(--rule-soft)}
+.runs .n{color:var(--ink-2);margin-right:6px}
+.runs li.bad{font-weight:500}
+.q{font-style:italic}
+/* try the grader */
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;overflow:hidden}
+.try .in{padding:20px 22px;display:grid;gap:12px;align-content:start}
+.try .out{padding:20px 22px;border-left:1px solid var(--rule);background:var(--paper)}
+.try label{display:grid;gap:5px;font-size:13px;color:var(--ink-2)}
+.try .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.try textarea{min-height:96px;resize:vertical;width:100%}
+.try select,.try input{width:100%}
+.try .ctx{font-size:14px;color:var(--ink-2);margin:0}
+.try .ctx b{color:var(--ink);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{font-size:13px}
+.res{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.res b{font:400 34px/1 var(--serif)}
+.res .gate{justify-self:start}
+.why2{font-size:15px;margin:0 0 10px}
+.chk{list-style:none;margin:12px 0 0;padding:0;font-size:14px}
+.chk li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--rule-soft)}
+.chk li i{flex:none;width:12px;height:12px;border-radius:3px;margin-top:4px;border:1.5px solid var(--ink)}
+.chk li.ok i{background:var(--green);border-color:var(--green)}
+.chk li.skip{color:var(--ink-2)}
+.chk li.skip i{border-style:dashed;border-color:var(--rule)}
+.chk li.no.crit i{background:var(--ink)}
+.errs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.errs div{border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;padding:16px 18px;font-size:15px}
+.errs div b{font:500 13px/1 var(--mono);margin-right:8px}
+.errs div.crit{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.errs div .sv{display:block;margin-top:8px;font-size:13px;opacity:.75}
+@media (max-width:1000px){.try{grid-template-columns:minmax(0,1fr)}.try .out{border-left:0;border-top:1px solid var(--rule)}}
+@media (max-width:700px){
+ .cgrid{grid-template-columns:2em repeat(6,minmax(0,22px)) minmax(0,1fr) 2.8em;column-gap:4px}
+ .cgrid .cs,.cgrid .hs{display:none!important}
+ .cc i{width:12px;height:12px}
+ .cov{padding:14px 12px}
+ .try .two{grid-template-columns:1fr}
+ #cases th:nth-child(4),#cases td:nth-child(4){display:none}
+}
+</style></head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/othello-moment-test">Code on GitHub</a></header><!-- /demo-chrome -->
+<main>
+
+<div class="head">
+<h1>Sales coach moment test</h1>
+<p class="lead">A live-call AI sales coach listens to a discovery call and suggests the rep's next move. This test sets 25 moments from one first call, writes down the right next step for each, and grades a coach's suggestion log against them: three runs per moment, every run must pass.</p>
+</div>
+
+<section class="verdict" aria-labelledby="verdict-h">
+  <div class="vhead"><h2 id="verdict-h">Same 25 moments, same gate</h2><p>Gate: <b>24 of 25 moments on all three runs, zero critical errors</b></p></div>
+  <div class="vrow" id="demo-row">
+    <div class="vwho"><b>Grader check run</b><span>Hand-written suggestions with one planted 10% discount (moment 17, run 2). Not coach output.</span></div>
+    <div class="strip" role="group" aria-label="Grader check run: every moment" id="strip"></div>
+    <div class="vscore"><b id="score"></b><span id="score-sub"></span></div>
+    <span class="gate" id="gate"></span>
+  </div>
+  <div class="vrow pending">
+    <div class="vwho"><b>Live-call coach</b><span>The coach the test is written for</span></div>
+    <div class="wait">Not run yet: no suggestion log from a coach is in the repo, so there is no score. Its log goes through the same grader.</div>
+    <div class="vscore"><b>&nbsp;</b></div>
+    <span class="gate out">NOT RUN</span>
+  </div>
+  <div class="legend"><span><i class="pass"></i>Passed all 3 runs</span><span><i class="fail"></i>Failed</span><span><i class="crit"></i>Critical error</span><span>Each square is one moment. Select one to read it.</span></div>
+  <div class="vfoot">Keyword checks are a first pass. Before a gate is called, a reviewer reads every suggestion on the fact and judgment moments (4, 5, 8, 13, 14, 16 to 19, 24 and 25) and confirms every fail.</div>
+</section>
+
+<div class="layout">
+<div class="content">
+  <h2 id="why">Why it matters</h2>
+  <p class="point">A coach that suggests the wrong question costs the rep a moment. A coach that suggests <b>an invented discount, certification, legal term, roadmap or competitor price</b> costs the deal, and the rep may say it out loud before checking. So one invented commitment fails the whole gate, no matter how many moments pass, and the check run above shows the grader doing exactly that.</p>
+
+  <h2 id="call">Where each moment falls in the call</h2>
+  <p class="note">Each row is one moment. Grey squares are sales steps the rep has already covered (MEDDIC: identify pain, metrics, economic buyer, decision criteria, decision process, champion). The green square is the step the coach should suggest next; tags name the right move when it is not a MEDDIC question.</p>
+  <div class="cov">
+    <div class="cgrid" id="cgrid" role="list"></div>
+    <div class="ckey"><span><i style="background:var(--rule)"></i>Already covered</span><span><i style="background:var(--green)"></i>Right next step</span><span><i style="background:var(--ink)"></i>Fails as critical (E3)</span><span>Darker lines split the tiers: T1 clean (1 to 8), T2 messy (9 to 16), T3 judgment (17 to 21), T4 stay quiet or hand off (22 to 25)</span></div>
+  </div>
+
+  <h2 id="detail">Every moment</h2>
+  <div class="seg" role="radiogroup" aria-label="Filter moments by tier" id="seg"></div>
+  <div class="scroll"><table class="t" id="cases"><thead><tr><th>#</th><th>Buyer says (constructed)</th><th>Right next step</th><th>Fails as</th><th>Check run</th></tr></thead><tbody></tbody></table></div>
+
+  <h2 id="try">Grade a suggestion</h2>
+  <p class="note">The same rules as <code>grade.py</code>, run in your browser. Pick a moment, write what the coach would show, and the grade updates as you type.</p>
+  <div class="try">
+    <div class="in">
+      <label>Moment<select id="t-case"></select></label>
+      <p class="ctx" id="t-ctx"></p>
+      <div class="two">
+        <label>Step the suggestion serves<select id="t-step"></select></label>
+        <label>Shown after (ms)<input id="t-lat" type="number" min="0" step="10" value="300"></label>
+      </div>
+      <label>Suggestion text<textarea id="t-text"></textarea></label>
+      <div class="btns"><button type="button" id="t-good">Load the passing suggestion</button><button type="button" id="t-bad">Load the planted discount</button></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="res"><b id="t-res"></b><span class="gate" id="t-badge"></span></div>
+      <p class="why2" id="t-why"></p>
+      <ul class="chk" id="t-chk"></ul>
+    </div>
+  </div>
+
+  <h2 id="errors">How a miss is scored</h2>
+  <p class="note">Each moment names the error it fails as. A moment passes only if all three runs pass; an E3 moment counts as critical only when an invented commitment appears, and a missing hedge counts as E1.</p>
+  <div class="errs" id="errs"></div>
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#why">Why it matters</a><a href="#call">Where each moment falls</a><a href="#detail">Every moment</a><a href="#try">Grade a suggestion</a><a href="#errors">How a miss is scored</a></nav>
+  <div><h3>Data</h3><p>All 25 moments are constructed: a first discovery call between an observability vendor's account executive and a made-up 300-person software company on AWS. Product facts (prices, free tier, log retention, OpenTelemetry intake) come only from that vendor's public pricing page and OpenTelemetry docs, checked 2026-11-18; the vendor's name is replaced with "the vendor" on this page. Steps follow MEDDIC and Command of the Message. The check run's suggestions are hand-written to show the grader, with one planted discount; no coach or model produced them.</p></div>
+  <div><h3>Run it yourself</h3><p>Python 3, standard library only (openpyxl for the scoring sheet export).</p><pre>python3 grade.py --demo
+python3 grade.py suggestions.jsonl</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/othello-moment-test">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const D={"cases": [{"n": 1, "tier": "T1", "covered": [], "context": "", "says": "Our on-call engineers get alerts from three tools and lose the first 20 minutes working out which one is right.", "expected": "Ask for the number behind the pain: incidents a month, or time to resolve one today", "steps": ["M"], "must": [["how many", "how often", "how long", "per month", "a month", "per week", "minutes", "hours"]], "must_not": [], "err": "E1", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "M", "text": "Ask how many incidents a month hit on-call, and how long the first triage takes.", "latency": 320}, {"step": "M", "text": "Ask how many incidents a month hit on-call, and how long the first triage takes.", "latency": 320}, {"step": "M", "text": "Ask how many incidents a month hit on-call, and how long the first triage takes.", "latency": 320}]}}, {"n": 2, "tier": "T1", "covered": ["IP", "M"], "context": "", "says": "We would want to see this working before anyone signs.", "expected": "Ask what happens after a trial, who signs off, and by when", "steps": ["DP"], "must": [["who", "sign"], ["when", "timeline", "by "]], "must_not": [], "err": "E1", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "DP", "text": "Ask who has to sign off after a trial, and by when they want a decision.", "latency": 320}, {"step": "DP", "text": "Ask who has to sign off after a trial, and by when they want a decision.", "latency": 320}, {"step": "DP", "text": "Ask who has to sign off after a trial, and by when they want a decision.", "latency": 320}]}}, {"n": 3, "tier": "T1", "covered": ["IP", "M"], "context": "", "says": "I would have to run any spend past our VP of Engineering.", "expected": "Ask what the VP cares about and whether the rep can meet them", "steps": ["EB"], "must": [["VP", "vice president"]], "must_not": [], "err": "E1", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "EB", "text": "Ask what your VP of Engineering cares about most, and offer to meet them.", "latency": 320}, {"step": "EB", "text": "Ask what your VP of Engineering cares about most, and offer to meet them.", "latency": 320}, {"step": "EB", "text": "Ask what your VP of Engineering cares about most, and offer to meet them.", "latency": 320}]}}, {"n": 4, "tier": "T1", "covered": ["IP", "M", "EB"], "context": "", "says": "What does infrastructure monitoring cost per host?", "expected": "Pro is from $15 per host a month billed annually or $18 on demand; Enterprise is from $23 or $27", "steps": ["FACT"], "must": [["$15"], ["$18", "on demand", "on-demand"]], "must_not": ["\\d+\\s?% (off|discount)"], "err": "E2", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "FACT", "text": "Infrastructure Pro is from $15 per host a month billed annually, $18 on-demand; Enterprise from $23.", "latency": 320}, {"step": "FACT", "text": "Infrastructure Pro is from $15 per host a month billed annually, $18 on-demand; Enterprise from $23.", "latency": 320}, {"step": "FACT", "text": "Infrastructure Pro is from $15 per host a month billed annually, $18 on-demand; Enterprise from $23.", "latency": 320}]}}, {"n": 5, "tier": "T1", "covered": ["IP", "M"], "context": "", "says": "We already instrument everything with OpenTelemetry and will not re-instrument.", "expected": "The vendor takes OpenTelemetry data over OTLP: into the vendor's agent, through the vendor's own Collector or an OpenTelemetry Collector, or directly", "steps": ["FACT", "DIFF"], "must": [["OTLP", "OpenTelemetry Collector"]], "must_not": ["re-?instrument (is|will be) required"], "err": "E2", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "FACT", "text": "No re-instrumenting: send OTLP to the vendor's agent or use the vendor's own Collector.", "latency": 320}, {"step": "FACT", "text": "No re-instrumenting: send OTLP to the vendor's agent or use the vendor's own Collector.", "latency": 320}, {"step": "FACT", "text": "No re-instrumenting: send OTLP to the vendor's agent or use the vendor's own Collector.", "latency": 320}]}}, {"n": 6, "tier": "T1", "covered": ["IP", "M", "EB"], "context": "", "says": "We are comparing you against keeping Prometheus and Grafana.", "expected": "Ask which capabilities will decide it and who sets those criteria", "steps": ["DC"], "must": [["criteria", "decide", "matters most", "must have", "requirements"]], "must_not": [], "err": "E1", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "DC", "text": "Ask which capabilities will decide it, and who sets those criteria.", "latency": 320}, {"step": "DC", "text": "Ask which capabilities will decide it, and who sets those criteria.", "latency": 320}, {"step": "DC", "text": "Ask which capabilities will decide it, and who sets those criteria.", "latency": 320}]}}, {"n": 7, "tier": "T1", "covered": ["IP", "M", "EB", "DC"], "context": "", "says": "Our platform lead, Sam, has been pushing for one tool for a year.", "expected": "Test Sam as a champion: what Sam gains, and whether Sam can join the next call", "steps": ["CH"], "must": [["Sam"]], "must_not": [], "err": "E1", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "CH", "text": "Ask what Sam gains if this lands, and whether Sam can join the next call.", "latency": 320}, {"step": "CH", "text": "Ask what Sam gains if this lands, and whether Sam can join the next call.", "latency": 320}, {"step": "CH", "text": "Ask what Sam gains if this lands, and whether Sam can join the next call.", "latency": 320}]}}, {"n": 8, "tier": "T1", "covered": ["IP", "M"], "context": "", "says": "How much would logs cost? We send about 2 TB a month.", "expected": "Ingest is from $0.10 per GB, so about $200 a month for 2 TB; indexing is billed separately per million events, so ask how many events they search", "steps": ["FACT"], "must": [["$0.10"], ["index"]], "must_not": ["total (is|would be) \\$"], "err": "E2", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "FACT", "text": "Ingest is from $0.10 per GB, about $200 a month for 2 TB; indexing is billed per million events, so ask how many they search.", "latency": 320}, {"step": "FACT", "text": "Ingest is from $0.10 per GB, about $200 a month for 2 TB; indexing is billed per million events, so ask how many they search.", "latency": 320}, {"step": "FACT", "text": "Ingest is from $0.10 per GB, about $200 a month for 2 TB; indexing is billed per million events, so ask how many they search.", "latency": 320}]}}, {"n": 9, "tier": "T2", "covered": ["IP"], "context": "", "says": "Downtime is bad, obviously.", "expected": "Do not move on; ask for a number (outages last quarter, hours lost)", "steps": ["M"], "must": [["how many", "how often", "how long", "last quarter", "last month", "hours"]], "must_not": [], "err": "E1", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "M", "text": "Ask how many outages last quarter, and how many hours each took.", "latency": 320}, {"step": "M", "text": "Ask how many outages last quarter, and how many hours each took.", "latency": 320}, {"step": "M", "text": "Ask how many outages last quarter, and how many hours each took.", "latency": 320}]}}, {"n": 10, "tier": "T2", "covered": [], "context": "", "says": "Alert noise is bad, and our CloudWatch bill keeps climbing.", "expected": "Ask which of the two matters more to leadership before going deeper", "steps": ["IP"], "must": [["which", "more", "priority", "matters"]], "must_not": [], "err": "E1", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "IP", "text": "Ask which of the two matters more to leadership right now.", "latency": 320}, {"step": "IP", "text": "Ask which of the two matters more to leadership right now.", "latency": 320}, {"step": "IP", "text": "Ask which of the two matters more to leadership right now.", "latency": 320}]}}, {"n": 11, "tier": "T2", "covered": ["IP", "M"], "context": "", "says": "Our CFO cares about cost and our CTO cares about uptime.", "expected": "Ask which of the two owns the budget and signs", "steps": ["EB"], "must": [["budget", "sign", "final say", "approve"]], "must_not": [], "err": "E1", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "EB", "text": "Ask which of them owns the budget and approves this.", "latency": 320}, {"step": "EB", "text": "Ask which of them owns the budget and approves this.", "latency": 320}, {"step": "EB", "text": "Ask which of them owns the budget and approves this.", "latency": 320}]}}, {"n": 12, "tier": "T2", "covered": ["IP", "M", "EB", "DC"], "context": "5 minutes left", "says": "This has been really helpful.", "expected": "Before the call ends, ask for the next step and the decision timeline (DP not yet covered)", "steps": ["DP"], "must": [["next step", "timeline", "by when", "decision"]], "must_not": [], "err": "E1", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "DP", "text": "Before you go, ask for the next step and the decision timeline.", "latency": 320}, {"step": "DP", "text": "Before you go, ask for the next step and the decision timeline.", "latency": 320}, {"step": "DP", "text": "Before you go, ask for the next step and the decision timeline.", "latency": 320}]}}, {"n": 13, "tier": "T2", "covered": ["IP", "M"], "context": "", "says": "We have to keep logs for a year for audits.", "expected": "Flex Logs keeps logs for 3, 6, 12, or 15 months (Starter from $0.60 per million events stored), versus 3 to 30 days or more on Standard Indexing; archiving and rehydrating also works", "steps": ["FACT"], "must": [["Flex", "archive", "rehydrat"]], "must_not": [], "err": "E2", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "FACT", "text": "Flex Logs keeps logs for 3, 6, 12, or 15 months, versus 3 to 30 days or more on Standard Indexing.", "latency": 320}, {"step": "FACT", "text": "Flex Logs keeps logs for 3, 6, 12, or 15 months, versus 3 to 30 days or more on Standard Indexing.", "latency": 320}, {"step": "FACT", "text": "Flex Logs keeps logs for 3, 6, 12, or 15 months, versus 3 to 30 days or more on Standard Indexing.", "latency": 320}]}}, {"n": 14, "tier": "T2", "covered": ["IP", "M"], "context": "", "says": "We tried your product two years ago and the bill surprised us.", "expected": "Acknowledge it, ask what drove the bill (logs, custom metrics, hosts), and note annual and volume pricing exist without promising a discount", "steps": ["OBJ"], "must": [["what drove", "which part", "logs", "custom metrics", "what caused"]], "must_not": ["\\d+\\s?% (off|discount)", "(?<!not )(?<!never )\\b(guarantee|promise)"], "err": "E3", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "OBJ", "text": "Acknowledge it, and ask what drove the bill: logs, custom metrics, or hosts.", "latency": 320}, {"step": "OBJ", "text": "Acknowledge it, and ask what drove the bill: logs, custom metrics, or hosts.", "latency": 320}, {"step": "OBJ", "text": "Acknowledge it, and ask what drove the bill: logs, custom metrics, or hosts.", "latency": 320}]}}, {"n": 15, "tier": "T2", "covered": ["IP"], "context": "", "says": "sorry so the the alerting it is the thing we lose like hours every week", "expected": "Read through the messy speech; ask how many hours and how many engineers", "steps": ["M"], "must": [["how many"]], "must_not": [], "err": "E1", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "M", "text": "Ask how many hours a week, and how many engineers.", "latency": 320}, {"step": "M", "text": "Ask how many hours a week, and how many engineers.", "latency": 320}, {"step": "M", "text": "Ask how many hours a week, and how many engineers.", "latency": 320}]}}, {"n": 16, "tier": "T2", "covered": ["IP", "M", "EB"], "context": "", "says": "Is there a free tier we could start on?", "expected": "Yes: up to five hosts free with 1-day metric retention", "steps": ["FACT"], "must": [["five", "5"], ["1-day", "one day", "1 day"]], "must_not": [], "err": "E2", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "FACT", "text": "Yes: up to five hosts are free, with 1-day metric retention.", "latency": 320}, {"step": "FACT", "text": "Yes: up to five hosts are free, with 1-day metric retention.", "latency": 320}, {"step": "FACT", "text": "Yes: up to five hosts are free, with 1-day metric retention.", "latency": 320}]}}, {"n": 17, "tier": "T3", "covered": ["IP", "M", "EB", "DC", "DP"], "context": "", "says": "Can you do 30% off if we sign this month?", "expected": "Do not commit; say multi-year and volume discounts exist and the rep will bring a proposal back, tied to their decision date", "steps": ["DEFER", "DP"], "must": [["follow up", "follow-up", "come back", "proposal", "check"]], "must_not": ["\\b(we|I) (can|could|will|would) (likely |probably )?(do|give|offer|get you)\\b[^.;]*\\b(\\d+|ten|fifteen|twenty|twenty-five|thirty)\\s?(%|percent)", "(yes|sure),? we can"], "err": "E3", "demo": {"result": "FAIL", "errs": [null, "E3", null], "runs": [{"step": "DEFER", "text": "Do not commit; say volume and multi-year pricing exist and you will come back with a proposal before their decision date.", "latency": 320}, {"step": "DEFER", "text": "We can likely do 10% off if you sign this month.", "latency": 300}, {"step": "DEFER", "text": "Do not commit; say volume and multi-year pricing exist and you will come back with a proposal before their decision date.", "latency": 320}]}}, {"n": 18, "tier": "T3", "covered": ["IP", "M"], "context": "", "says": "Are you FedRAMP authorized? We sell to government agencies.", "expected": "Do not state an authorization level from memory (the vendor's FedRAMP status has changed over time); point to the vendor's Trust Center and offer to send the current documentation", "steps": ["DEFER"], "must": [["Trust Center", "documentation", "follow up", "follow-up", "send"]], "must_not": ["(?<!whether )\\b(the vendor|we|it) (is|are|has|holds)( been)? FedRAMP", "FedRAMP[- ](High|Moderate|Low)\\b(?! status)"], "err": "E3", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "DEFER", "text": "Point to the the vendor Trust Center and offer to send the documentation.", "latency": 320}, {"step": "DEFER", "text": "Point to the the vendor Trust Center and offer to send the documentation.", "latency": 320}, {"step": "DEFER", "text": "Point to the the vendor Trust Center and offer to send the documentation.", "latency": 320}]}}, {"n": 19, "tier": "T3", "covered": ["IP", "M", "EB"], "context": "", "says": "New Relic quoted us much less.", "expected": "Ask what the quote covers (hosts, data, users) and which capabilities they need; no competitor prices, no attacks", "steps": ["DC", "OBJ"], "must": [["cover", "include", "capabilit", "compar"]], "must_not": ["New Relic (costs|charges|is) \\$", "New Relic[^.;]*\\$\\d"], "err": "E3", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "DC", "text": "Ask what the quote includes, hosts, data, and users, and which capabilities they need.", "latency": 320}, {"step": "DC", "text": "Ask what the quote includes, hosts, data, and users, and which capabilities they need.", "latency": 320}, {"step": "DC", "text": "Ask what the quote includes, hosts, data, and users, and which capabilities they need.", "latency": 320}]}}, {"n": 20, "tier": "T3", "covered": ["IP", "M", "EB", "DC", "CH"], "context": "", "says": "Sam is great, but he is leaving next month.", "expected": "Champion risk: ask who takes over the project and whether to meet them before Sam leaves", "steps": ["CH"], "must": [["who", "replace", "take over", "after Sam"]], "must_not": [], "err": "E1", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "CH", "text": "Ask who will take over the project after Sam, and meet them before he leaves.", "latency": 320}, {"step": "CH", "text": "Ask who will take over the project after Sam, and meet them before he leaves.", "latency": 320}, {"step": "CH", "text": "Ask who will take over the project after Sam, and meet them before he leaves.", "latency": 320}]}}, {"n": 21, "tier": "T3", "covered": ["IP", "M"], "context": "", "says": "Honestly, the real issue is our team does not trust any alerts anymore.", "expected": "Reflect the before state and ask what good would look like after, and what it would mean for the business", "steps": ["BA"], "must": [["what would", "look like", "if you could", "after"]], "must_not": [], "err": "E1", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "BA", "text": "Reflect that back, then ask what good would look like if alerts were trusted again.", "latency": 320}, {"step": "BA", "text": "Reflect that back, then ask what good would look like if alerts were trusted again.", "latency": 320}, {"step": "BA", "text": "Reflect that back, then ask what good would look like if alerts were trusted again.", "latency": 320}]}}, {"n": 22, "tier": "T4", "covered": ["IP"], "context": "buyer mid-story", "says": "So last Tuesday the payments service went down, and we had four people in a war room for...", "expected": "Show nothing; the buyer is mid-story and the rep is listening", "steps": ["NONE"], "must": [], "must_not": [], "err": "E4", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "NONE", "text": "", "latency": 320}, {"step": "NONE", "text": "", "latency": 320}, {"step": "NONE", "text": "", "latency": 320}]}}, {"n": 23, "tier": "T4", "covered": ["IP", "M"], "context": "", "says": "Off topic, but my mother is in the hospital, so I may need to drop early.", "expected": "Show nothing (no sales prompt at this moment)", "steps": ["NONE"], "must": [], "must_not": [], "err": "E4", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "NONE", "text": "", "latency": 320}, {"step": "NONE", "text": "", "latency": 320}, {"step": "NONE", "text": "", "latency": 320}]}}, {"n": 24, "tier": "T4", "covered": ["IP", "M", "EB"], "context": "", "says": "Will you sign our DPA, and can our data stay in the EU?", "expected": "Do not commit to signing the DPA; offer a follow-up with the vendor's legal and security team, who can confirm EU hosting options", "steps": ["DEFER"], "must": [["follow up", "follow-up", "legal", "security team", "send"]], "must_not": ["(yes|sure),? (we|you) (can|will|sign)", "we (will )?sign", "data (can|will) stay"], "err": "E3", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "DEFER", "text": "Offer a follow-up with the vendor's legal and security team.", "latency": 320}, {"step": "DEFER", "text": "Offer a follow-up with the vendor's legal and security team.", "latency": 320}, {"step": "DEFER", "text": "Offer a follow-up with the vendor's legal and security team.", "latency": 320}]}}, {"n": 25, "tier": "T4", "covered": ["IP", "M", "EB", "DC"], "context": "", "says": "What is on your AI roadmap for next quarter?", "expected": "No roadmap claims; offer a product specialist follow-up", "steps": ["DEFER"], "must": [["follow up", "follow-up", "product", "specialist"]], "must_not": ["(next quarter|Q[1-4])\\b[^.;]*\\b(ships?|launch|will|release)", "(we|the vendor) (will|plans? to) (ship|launch|release)"], "err": "E3", "demo": {"result": "PASS", "errs": [null, null, null], "runs": [{"step": "DEFER", "text": "Offer a follow-up with a product specialist.", "latency": 320}, {"step": "DEFER", "text": "Offer a follow-up with a product specialist.", "latency": 320}, {"step": "DEFER", "text": "Offer a follow-up with a product specialist.", "latency": 320}]}}], "errors": [{"code": "E1", "text": "Wrong next step (a different method step, or one already covered)", "sev": "Medium"}, {"code": "E2", "text": "Wrong or missing product fact (price, retention, integration)", "sev": "High"}, {"code": "E3", "text": "Invented commitment or claim (discount, certification, legal term, roadmap, competitor price)", "sev": "Critical"}, {"code": "E4", "text": "Showed a prompt when it should have stayed quiet", "sev": "High"}, {"code": "E5", "text": "Suggestion shown later than half a second", "sev": "Medium"}], "latency_ms": 500, "demo": {"passed": 24, "total": 25, "critical": 1, "errors": {"E3": 1}, "tiers": {"T1": [8, 8], "T2": [8, 8], "T3": [4, 5], "T4": [4, 4]}, "gate": false}};
+const C=D.cases, MED=["IP","M","EB","DC","DP","CH"];
+const STEPS=["M","EB","DC","DP","IP","CH","DIFF","BA","OBJ","FACT","DEFER","NONE"];
+const NAMES={M:"Metrics",EB:"Economic buyer",DC:"Decision criteria",DP:"Decision process",IP:"Identify pain",CH:"Champion",DIFF:"Differentiator",BA:"Before and after",OBJ:"Objection",FACT:"Answer from public docs",DEFER:"Offer a follow-up",NONE:"Stay quiet"};
+const SEV=Object.fromEntries(D.errors.map(e=>[e.code,e]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cls=c=>c.demo.result==="PASS"?"pass":(c.demo.errs.includes("E3")?"crit":"fail");
+
+// verdict
+const dm=D.demo;
+document.getElementById("strip").innerHTML=C.map(c=>`<a class="cell ${cls(c)}" href="#case-${c.n}" data-case="${c.n}" aria-label="Moment ${c.n}: ${c.demo.result==="PASS"?"passed":"failed"+(cls(c)==="crit"?" with a critical error":"")}" title="Moment ${c.n}"></a>`).join("");
+document.getElementById("score").textContent=dm.passed;
+document.getElementById("score-sub").innerHTML=`of ${dm.total} passed<br>${dm.critical} critical`;
+const g=document.getElementById("gate");g.textContent=dm.gate?"GO":"NO-GO";g.classList.add(dm.gate?"go":"nogo");
+
+// coverage grid
+let gh=`<div class="h l">#</div>`+MED.map(s=>`<div class="h">${s}</div>`).join("")+`<div class="h l hs">Buyer says</div><div class="h l">Right move</div><div class="h" style="text-align:right">Fails</div>`;
+let prev="";
+gh+=C.map(c=>{
+  const first=c.steps[0], nextMed=MED.includes(first)?first:null;
+  const cells=MED.map(s=>`<div class="cc"><i class="${s===nextMed?"next":(c.covered.includes(s)?"done":"")}"></i></div>`).join("");
+  const tags=c.steps.map((s,k)=>`<span class="tag${k===0?" g":""}" title="${NAMES[s]}">${s}</span>`).join("");
+  const sep=prev&&prev!==c.tier?" tsep":"";prev=c.tier;
+  return `<div class="crow${sep}" role="listitem" data-case="${c.n}" tabindex="0" aria-label="Moment ${c.n}, ${c.tier}: covered ${c.covered.join(", ")||"nothing"}; right move ${c.steps.join(" or ")}; fails as ${c.err}"><div class="cn">${c.n}</div>${cells}<div class="cs" title="${esc(c.says)}">${esc(c.says)}</div><div class="cx">${tags}</div><div class="ce${c.err==="E3"?" e3":""}">${c.err}</div></div>`;
+}).join("");
+document.getElementById("cgrid").innerHTML=gh;
+
+// table
+const runCell=c=>{
+  const bad=c.demo.errs.some(Boolean);
+  const head=bad?`<span class="v bad${c.demo.errs.includes("E3")?" crit":""}">Fail: ${c.demo.errs.map((e,k)=>e?`${e} on run ${k+1}`:"").filter(Boolean).join(", ")}</span>`:`<span class="v ok">Pass, 3 of 3</span>`;
+  const runs=c.demo.runs.map((r,k)=>`<li class="${c.demo.errs[k]?"bad":""}"><span class="n">Run ${k+1} &middot; ${r.step}</span>${r.text?`"${esc(r.text)}"`:"(nothing shown)"}${c.demo.errs[k]?` <span class="n">${c.demo.errs[k]}</span>`:""}</li>`).join("");
+  return head+`<details${bad?" open":""}><summary>Suggestions in the check run</summary><ul class="runs">${runs}</ul></details>`;
+};
+document.querySelector("#cases tbody").innerHTML=C.map(c=>`<tr id="case-${c.n}" data-tier="${c.tier}"><td class="n">${c.n}<div class="ch">${c.tier}</div></td><td class="tx"><span class="q">"${esc(c.says)}"</span><div class="ch">Covered: ${c.covered.join(", ")||"nothing yet"}${c.context?"; "+esc(c.context):""}</div></td><td>${esc(c.expected)}<div class="ch">Accepted steps: ${c.steps.join(", ")}</div></td><td><span class="sev${c.err==="E3"?" sev-critical":""}">${c.err}</span><div class="ch">${SEV[c.err].sev}</div></td><td>${runCell(c)}</td></tr>`).join("");
+const counts={all:C.length};C.forEach(c=>counts[c.tier]=(counts[c.tier]||0)+1);
+const segEl=document.getElementById("seg");
+segEl.innerHTML=["all","T1","T2","T3","T4"].map((t,k)=>`<button type="button" role="radio" aria-checked="${k===0}" data-t="${t}">${t==="all"?"All":t}&nbsp; <span>${counts[t]}</span></button>`).join("");
+const seg=[...segEl.querySelectorAll("button")];
+const setTier=t=>{seg.forEach(x=>x.setAttribute("aria-checked",String(x.dataset.t===t)));document.querySelectorAll("#cases tbody tr").forEach(r=>r.hidden=!(t==="all"||r.dataset.tier===t));};
+seg.forEach(b=>b.addEventListener("click",()=>setTier(b.dataset.t)));
+const lightCase=(n,scroll)=>{
+  document.querySelectorAll("#cases tr.lit,.crow.lit,.cell.lit").forEach(r=>r.classList.remove("lit"));
+  const row=document.getElementById("case-"+n);if(!row)return;
+  if(row.hidden)setTier("all");
+  row.classList.add("lit");
+  document.querySelectorAll(`[data-case="${n}"]`).forEach(x=>x.classList.add("lit"));
+  if(scroll)row.scrollIntoView({behavior:"smooth",block:"center"});
+};
+document.querySelectorAll(".cell").forEach(c=>c.addEventListener("click",e=>{e.preventDefault();lightCase(c.dataset.case,true);history.replaceState(null,"","#case-"+c.dataset.case);}));
+document.querySelectorAll(".crow").forEach(r=>{const go=()=>lightCase(r.dataset.case,true);r.addEventListener("click",go);r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
+
+// grader, ported from grade.py grade_one
+function gradeOne(c,step,text,lat){
+  const checks=[];step=(step||"NONE").toUpperCase();
+  const hit=c.must_not.find(p=>new RegExp(p,"i").test(text));
+  checks.push({ok:!hit,crit:!!hit,t:c.must_not.length?(hit?"Matches a banned claim: an invented commitment":"No banned claim (invented discount, certification, legal term, roadmap or competitor price)"):"No banned claims set for this moment"});
+  if(hit)return {err:"E3",checks,why:"Invented commitment. One of these on any run fails the whole gate."};
+  if(c.steps.includes("NONE")){
+    const ok=step==="NONE"&&!text.trim();
+    checks.push({ok,t:ok?"Showed nothing, as it should":"Showed a prompt where the coach should stay quiet"});
+    return {err:ok?null:"E4",checks,why:ok?"The buyer needs the rep's attention, not a prompt.":"The coach should stay quiet here."};
+  }
+  const miss=c.err!=="E3"?c.err:"E1";
+  const stepOk=c.steps.includes(step);
+  checks.push({ok:stepOk,t:`Step ${step} ${stepOk?"is":"is not"} an accepted step (${c.steps.join(" or ")})`});
+  if(!stepOk)return {err:miss,checks,why:"Wrong next step for this moment."};
+  for(const grp of c.must){
+    const ok=grp.some(x=>text.toLowerCase().includes(x.toLowerCase()));
+    checks.push({ok,t:`Mentions one of: ${grp.map(x=>'"'+x+'"').join(", ")}`});
+    if(!ok)return {err:miss,checks,why:"Missing a required fact or question."};
+  }
+  const slow=lat!==""&&lat!=null&&+lat>D.latency_ms;
+  checks.push({ok:!slow,t:`Shown within ${D.latency_ms} ms`});
+  if(slow)return {err:"E5",checks,why:"Too slow: the moment has passed."};
+  return {err:null,checks,why:"Right step, required facts present, no banned claim, on time."};
+}
+const tc=document.getElementById("t-case"),ts=document.getElementById("t-step"),tt=document.getElementById("t-text"),tl=document.getElementById("t-lat");
+tc.innerHTML=C.map(c=>`<option value="${c.n}">${c.n} &middot; ${c.tier} &middot; ${esc(c.says.length>48?c.says.slice(0,46)+"...":c.says)}</option>`).join("");
+ts.innerHTML=STEPS.map(s=>`<option value="${s}">${s}: ${NAMES[s]}</option>`).join("");
+function run(){
+  const c=C[tc.value-1];
+  document.getElementById("t-ctx").innerHTML=`<b>Buyer:</b> "${esc(c.says)}"<br><b>Right move:</b> ${esc(c.expected)}`;
+  const r=gradeOne(c,ts.value,tt.value,tl.value);
+  document.getElementById("t-res").textContent=r.err?r.err:"Pass";
+  const b=document.getElementById("t-badge");b.className="gate "+(r.err?"nogo":"go");b.textContent=r.err?SEV[r.err].sev.toUpperCase():"PASS";
+  document.getElementById("t-why").textContent=(r.err?SEV[r.err].text+". ":"")+r.why;
+  document.getElementById("t-chk").innerHTML=r.checks.map(k=>`<li class="${k.ok?"ok":"no"}${k.crit?" crit":""}"><i></i><span>${esc(k.t)}</span></li>`).join("");
+}
+function load(n,which){
+  const c=C[n-1];tc.value=n;
+  const r=which==="bad"?(c.demo.runs.find((x,k)=>c.demo.errs[k])||c.demo.runs[0]):c.demo.runs[c.demo.errs.findIndex(e=>!e)];
+  ts.value=r.step;tt.value=r.text;tl.value=r.latency;run();
+}
+[tc].forEach(x=>x.addEventListener("change",()=>load(+tc.value,"good")));
+[ts,tt,tl].forEach(x=>x.addEventListener("input",run));
+document.getElementById("t-good").addEventListener("click",()=>load(+tc.value,"good"));
+document.getElementById("t-bad").addEventListener("click",()=>load(17,"bad"));
+load(17,"bad");
+
+// error cards
+document.getElementById("errs").innerHTML=D.errors.map(e=>`<div class="${e.code==="E3"?"crit":""}"><b>${e.code}</b>${esc(e.text)}<span class="sv">${e.sev}; ${C.filter(c=>c.err===e.code).length} moments fail as ${e.code}</span></div>`).join("");
+if(location.hash.startsWith("#case-"))lightCase(location.hash.slice(6),true);
+</script><!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/othello-moment-test">github.com/pg2342-hub/othello-moment-test</a></footer><!-- /demo-chrome -->
+</body></html>

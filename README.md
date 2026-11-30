@@ -1,5 +1,7 @@
 # 25-moment test: does a live-call coach suggest the right next step?
 
+Demo page: https://pranavgudise.dev/othello-moment-test/ (all 25 moments and where each falls in the call, the grader catching a planted discount in its check run, and the grader running in your browser; no install needed)
+
 A test set and grading script for a live-call AI sales coach (built with Othello in mind), set on a Datadog Commercial Account Executive's first discovery call. It pairs with a 30-day pilot plan for running Othello on one Datadog Commercial Sales team.
 
 All moments are constructed for this test, not Datadog or Othello data: a made-up 300-person software company on AWS. Product facts come only from datadoghq.com/pricing and docs.datadoghq.com/opentelemetry (checked 2026-11-18). Steps follow MEDDIC and Command of the Message, which Datadog's Commercial AE postings name as its sales training.
